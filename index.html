@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mubarak S | Creative Graphic Designer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/png" href="favicon.ico" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      background: #000;
+      font-family: 'Inter', sans-serif;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .hero {
+      width: 100%;
+      height: 100vh;
+      min-height: 650px;
+      position: relative;
+      overflow: hidden;
+      background: #050510;
+    }
+
+    /* BANNER IMAGE */
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      animation: cinematicZoom 12s ease-in-out infinite alternate;
+    }
+
+    /* DARK EFFECT */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom,
+          rgba(0, 0, 0, .25),
+          transparent 40%,
+          rgba(0, 0, 0, .4));
+    }
+
+    /* MAIN CONTENT */
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      text-align: center;
+      z-index: 2;
+    }
+
+    /* NAME */
+    .hero-name {
+      position: absolute;
+      top: 13%;
+      width: 100%;
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(55px, 9vw, 115px);
+      letter-spacing: 5px;
+      line-height: 1;
+      text-transform: uppercase;
+      text-shadow: 0 5px 25px rgba(0, 0, 0, .5);
+      opacity: 0;
+    }
+
+    body.loaded .hero-name {
+      animation: nameReveal 1.2s ease both;
+      animation-delay: 0.15s;
+    }
+
+    /* SUBTITLE */
+    .hero-subtitle {
+      position: absolute;
+      top: 29%;
+      width: 100%;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: #ff456c;
+      text-transform: uppercase;
+      opacity: 0;
+    }
+
+    body.loaded .hero-subtitle {
+      animation: fadeIn 1.3s ease both;
+      animation-delay: 0.35s;
+    }
+
+    /* DESCRIPTION */
+    .hero-description {
+      position: absolute;
+      top: 78%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 500px;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: white;
+      text-shadow: 0 2px 10px black;
+      opacity: 0;
+    }
+
+    body.loaded .hero-description {
+      animation: fadeIn 1.3s ease both;
+      animation-delay: 0.6s;
+    }
+
+    /* ========================================================
+   TRENDING 2026 BUTTON: BORDER BEAM + GLASS + 3D MAGNETIC
+   ======================================================== */
+
+    .trending-btn-container {
+      position: absolute;
+      top: 85%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 800px;
+      opacity: 0;
+    }
+
+    body.loaded .trending-btn-container {
+      animation: buttonReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: 0.85s;
+    }
+
+    /* AMBIENT CONIC NEON GLOW BEHIND BUTTON */
+    .trending-ambient-glow {
+      position: absolute;
+      inset: -14px;
+      border-radius: 9999px;
+      background: conic-gradient(from 0deg at 50% 50%,
+          rgba(255, 69, 108, 0) 0deg,
+          rgba(255, 69, 108, 0) 240deg,
+          rgba(255, 69, 108, 0.85) 300deg,
+          rgba(168, 85, 247, 0.9) 335deg,
+          rgba(255, 255, 255, 0.95) 360deg);
+      filter: blur(22px);
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 0;
+      animation: rotateBeam 3.2s linear infinite;
+      transition: opacity 0.4s ease, filter 0.4s ease;
+    }
+
+    .trending-btn-container:hover .trending-ambient-glow {
+      opacity: 1;
+      filter: blur(28px);
+      animation-duration: 1.6s;
+    }
+
+    /* RADAR OUTER BEACON RING */
+    .trending-btn-radar {
+      position: absolute;
+      inset: -2px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 69, 108, 0.7);
+      pointer-events: none;
+      z-index: 1;
+      animation: radarBeam 2.8s cubic-bezier(0, 0, 0.2, 1) infinite 1.4s;
+    }
+
+    /* MAIN BUTTON CAPSULE */
+    .trending-btn {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.8px;
+      /* Border Beam width */
+      border-radius: 9999px;
+      text-decoration: none;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow:
+        0 10px 30px -10px rgba(0, 0, 0, 0.8),
+        0 0 20px -5px rgba(255, 69, 108, 0.3);
+      transition: box-shadow 0.3s ease, transform 0.18s cubic-bezier(0.2, 0, 0, 1);
+      will-change: transform;
+    }
+
+    /* ROTATING BORDER BEAM */
+    .border-beam {
+      position: absolute;
+      inset: -150%;
+      background: conic-gradient(from 0deg at 50% 50%,
+          transparent 0deg,
+          transparent 260deg,
+          #ff456c 310deg,
+          #c084fc 340deg,
+          #ffffff 360deg);
+      animation: rotateBeam 3.2s linear infinite;
+      pointer-events: none;
+    }
+
+    .trending-btn:hover .border-beam {
+      animation-duration: 1.6s;
+    }
+
+    /* INNER DARK FROSTED GLASS CAPSULE */
+    .btn-inner {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 30px;
+      border-radius: 9999px;
+      background: rgba(10, 10, 18, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      box-shadow:
+        inset 0 1px 1px 0 rgba(255, 255, 255, 0.25),
+        inset 0 -1px 2px 0 rgba(0, 0, 0, 0.8);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .trending-btn:hover .btn-inner {
+      background: rgba(18, 12, 26, 0.88);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    /* SPOTLIGHT CURSOR GLOW (Tracks mouse) */
+    .btn-spotlight {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: radial-gradient(100px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+          rgba(255, 69, 108, 0.35) 0%,
+          transparent 70%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .trending-btn:hover .btn-spotlight {
+      opacity: 1;
+    }
+
+    /* SHIMMER LIGHT SHEEN */
+    .btn-shimmer-pass {
+      position: absolute;
+      top: -50%;
+      left: -120%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.3) 50%,
+          transparent 100%);
+      transform: rotate(25deg);
+      animation: shimmerGlide 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite 1.8s;
+      pointer-events: none;
+    }
+
+    /* ICON BUBBLE */
+    .btn-icon-capsule {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff456c 0%, #ff1744 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px rgba(255, 69, 108, 0.7);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .play-svg {
+      width: 10px;
+      height: 10px;
+      color: #ffffff;
+      margin-left: 2px;
+      transition: transform 0.3s ease;
+    }
+
+    .trending-btn:hover .btn-icon-capsule {
+      transform: scale(1.15) rotate(5deg);
+      box-shadow: 0 0 20px rgba(255, 69, 108, 0.95);
+    }
+
+    .trending-btn:hover .play-svg {
+      transform: scale(1.1);
+    }
+
+    /* SHIMMER GRADIENT TITLE */
+    .btn-text-content {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      background: linear-gradient(90deg, #ffffff 0%, #ffccd6 45%, #ffffff 90%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShine 3s linear infinite;
+      transition: letter-spacing 0.3s ease;
+    }
+
+    .trending-btn:hover .btn-title {
+      letter-spacing: 2.8px;
+    }
+
+    /* LIVE PULSE DOT (Trending SaaS style) */
+    .live-dot-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 7px;
+      height: 7px;
+    }
+
+    .live-dot-ping {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #ff456c;
+      animation: dotPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    .live-dot {
+      position: relative;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ff456c;
+      box-shadow: 0 0 6px #ff456c;
+    }
+
+    /* REVEAL ARROW ON HOVER */
+    .btn-arrow-right {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 0;
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      overflow: hidden;
+    }
+
+    .btn-arrow-right svg {
+      width: 13px;
+      height: 13px;
+      color: #ff456c;
+    }
+
+    .trending-btn:hover .btn-arrow-right {
+      width: 14px;
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* MICRO SPARKLES */
+    .sparkle {
+      position: absolute;
+      color: #ff85a1;
+      font-size: 8px;
+      pointer-events: none;
+      opacity: 0.6;
+      animation: sparkleTwinkle 2.4s ease-in-out infinite;
+    }
+
+    .sp-1 {
+      top: 6px;
+      right: 18px;
+      animation-delay: 0.3s;
+    }
+
+    .sp-2 {
+      bottom: 5px;
+      left: 28px;
+      font-size: 6px;
+      animation-delay: 1.2s;
+    }
+
+    /* CLICK SHOCKWAVE */
+    .btn-shockwave {
+      position: absolute;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      width: 180px;
+      height: 180px;
+      border: 2px solid rgba(255, 69, 108, 0.9);
+      background: radial-gradient(circle, rgba(255, 69, 108, 0.3) 0%, transparent 70%);
+      pointer-events: none;
+      animation: shockwaveAnim 0.7s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+    }
+
+    /* ANIMATIONS */
+    @keyframes cinematicZoom {
+      from {
+        transform: scale(1);
+      }
+
+      to {
+        transform: scale(1.09);
+      }
+    }
+
+    @keyframes nameReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-40px);
+        filter: blur(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes buttonReveal {
+      from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(30px) scale(0.92);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+      }
+    }
+
+    /* KEYFRAME ANIMATIONS */
+    @keyframes rotateBeam {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes radarBeam {
+      0% {
+        transform: scale(0.97);
+        opacity: 0.9;
+      }
+
+      65% {
+        transform: scale(1.35, 1.8);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1.35, 1.8);
+        opacity: 0;
+      }
+    }
+
+    @keyframes shimmerGlide {
+      0% {
+        left: -120%;
+      }
+
+      35%,
+      100% {
+        left: 170%;
+      }
+    }
+
+    @keyframes textShine {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      100% {
+        background-position: 200% 50%;
+      }
+    }
+
+    @keyframes dotPing {
+      0% {
+        transform: scale(1);
+        opacity: 0.9;
+      }
+
+      80%,
+      100% {
+        transform: scale(2.6);
+        opacity: 0;
+      }
+    }
+
+    @keyframes sparkleTwinkle {
+
+      0%,
+      100% {
+        transform: scale(0.7) rotate(0deg);
+        opacity: 0.3;
+      }
+
+      50% {
+        transform: scale(1.2) rotate(90deg);
+        opacity: 0.9;
+      }
+    }
+
+    @keyframes shockwaveAnim {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.9;
+      }
+
+      100% {
+        transform: translate(-50%, -50%) scale(2.2);
+        opacity: 0;
+      }
+    }
+
+    /* ========================================================
+   CINEMATIC BLACK FLASH SCREEN (SPLASH INTRO)
+   ======================================================== */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #000000;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      will-change: transform, opacity;
+      transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.85s ease;
+    }
+
+    /* Curtain exit animation at 3s */
+    .splash-screen.splash-exit {
+      transform: translateY(-100%);
+      opacity: 0.98;
+      pointer-events: none;
+    }
+
+    /* Glowing ambient orb behind the name */
+    .splash-glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 69, 108, 0.22) 0%, rgba(255, 69, 108, 0.05) 45%, transparent 70%);
+      filter: blur(55px);
+      pointer-events: none;
+      animation: splashGlowPulse 2.8s ease-in-out infinite alternate;
+    }
+
+    .splash-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Prominent Tag Badge */
+    .splash-badge {
+      font-size: clamp(15px, 2.2vw, 22px);
+      font-weight: 800;
+      letter-spacing: clamp(7px, 1.2vw, 12px);
+      color: #ff456c;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      text-shadow: 0 0 20px rgba(255, 69, 108, 0.6);
+      opacity: 0;
+      animation: splashBadgeReveal 0.8s ease forwards 0.15s;
+    }
+
+    /* Big Dramatic Cinematic Name */
+    .splash-name-container {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .splash-name {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(65px, 12vw, 135px);
+      letter-spacing: 8px;
+      line-height: 1;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff 0%, #ff85a1 40%, #ffffff 80%, #ff456c 100%);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 35px rgba(255, 69, 108, 0.4));
+      animation:
+        splashNameDrop 1s cubic-bezier(0.16, 1, 0.3, 1) both 0.15s,
+        splashShineText 2.6s linear infinite 0.4s;
+    }
+
+    /* Glass Reflection under name */
+    .splash-name-reflection {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(65px, 12vw, 135px);
+      letter-spacing: 8px;
+      line-height: 1;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.05);
+      transform: scaleY(-0.35) translateY(-8px);
+      filter: blur(4px);
+      user-select: none;
+      pointer-events: none;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent);
+    }
+
+    /* 3-Second Precision Progress Bar */
+    .splash-progress-track {
+      width: 240px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
+      margin-top: 5px;
+      margin-bottom: 14px;
+    }
+
+    .splash-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #ff456c 0%, #c084fc 60%, #ffffff 100%);
+      box-shadow: 0 0 14px #ff456c, 0 0 25px rgba(255, 69, 108, 0.8);
+    }
+
+    /* Meta status & counter */
+    .splash-meta {
+      width: 240px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: rgba(255, 255, 255, 0.45);
+      text-transform: uppercase;
+    }
+
+    .splash-counter {
+      color: #ff456c;
+      font-family: 'Inter', monospace;
+      font-weight: 800;
+    }
+
+    @keyframes splashGlowPulse {
+      0% {
+        transform: scale(0.9);
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: scale(1.2);
+        opacity: 0.9;
+      }
+    }
+
+    @keyframes splashBadgeReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes splashNameDrop {
+      0% {
+        opacity: 0;
+        transform: translateY(35px) scale(0.92);
+        filter: blur(14px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes splashShineText {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      100% {
+        background-position: 250% 50%;
+      }
+    }
+
+    /* MOBILE */
+    @media(max-width: 600px) {
+      .hero {
+        min-height: 600px;
+      }
+
+      .hero-image {
+        object-position: center;
+      }
+
+      .hero-name {
+        top: 15%;
+        font-size: 55px;
+        letter-spacing: 3px;
+      }
+
+      .hero-subtitle {
+        top: 28%;
+        font-size: 8px;
+        letter-spacing: 4px;
+      }
+
+      .hero-description {
+        top: 70%;
+        font-size: 8px;
+        letter-spacing: 2px;
+        line-height: 1.8;
+      }
+
+      .trending-btn-container {
+        top: 78%;
+      }
+
+      .btn-inner {
+        padding: 11px 24px;
+        gap: 9px;
+      }
+
+      .btn-title {
+        font-size: 10px;
+        letter-spacing: 1.8px;
+      }
+
+      .splash-badge {
+        font-size: 13px;
+        letter-spacing: 6px;
+        margin-bottom: 10px;
+      }
+
+      .splash-name,
+      .splash-name-reflection {
+        font-size: 55px;
+        letter-spacing: 4px;
+      }
+
+      .splash-progress-track,
+      .splash-meta {
+        width: 200px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==========================================
+     CINEMATIC BLACK FLASH SCREEN (3 SECONDS)
+     ========================================== -->
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-glow"></div>
+    <div class="splash-content">
+      <div class="splash-badge">PORTFOLIO</div>
+
+      <div class="splash-name-container">
+        <h1 class="splash-name" id="splashName">Mubarak S</h1>
+        <div class="splash-name-reflection">Mubarak S</div>
+      </div>
+
+      <!-- 3-Second Precision Progress Bar -->
+      <div class="splash-progress-track">
+        <div class="splash-progress-fill" id="splashProgress"></div>
+      </div>
+
+      <!-- Live Counter & Status -->
+      <div class="splash-meta">
+        <span class="splash-status">LOADING</span>
+        <span class="splash-counter" id="splashCounter">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+
+    <!-- YOUR PROFILE BANNER IMAGE -->
+    <img src="assets/hero-banner.png" alt="My Portfolio" class="hero-image">
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+
+      <!-- NAME -->
+      <h1 class="hero-name">
+        Mubarak S
+      </h1>
+
+      <!-- DESCRIPTION -->
+      <p class="hero-description">
+        Creative Graphic Designer specializing in UI/UX, packaging, and visual storytelling
+      </p>
+
+      <!-- TRENDING BORDER-BEAM BUTTON -->
+      <div class="trending-btn-container" id="btnContainer">
+        <div class="trending-ambient-glow"></div>
+        <div class="trending-btn-radar"></div>
+
+        <a href="home.html" class="trending-btn" id="trendingBtn">
+          <!-- Rotating Border Beam -->
+          <span class="border-beam"></span>
+
+          <!-- Inner Glass Capsule -->
+          <span class="btn-inner">
+            <span class="btn-spotlight" id="btnSpotlight"></span>
+            <span class="btn-shimmer-pass"></span>
+
+            <!-- Micro Sparkles -->
+            <span class="sparkle sp-1">✦</span>
+            <span class="sparkle sp-2">✦</span>
+
+            <!-- Play Icon Capsule -->
+            <span class="btn-icon-capsule">
+              <svg class="play-svg" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+              </svg>
+            </span>
+
+            <!-- Gradient Title & Live Dot -->
+            <span class="btn-text-content">
+              <span class="btn-title">EXPLORE</span>
+              <span class="live-dot-wrap">
+                <span class="live-dot-ping"></span>
+                <span class="live-dot"></span>
+              </span>
+            </span>
+
+            <!-- Reveal Arrow -->
+            <span class="btn-arrow-right">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </span>
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <script>
+    // ==========================================
+    // 3-SECOND CINEMATIC FLASH SCREEN LOGIC
+    // ==========================================
+    const splashScreen = document.getElementById('splashScreen');
+    const splashProgress = document.getElementById('splashProgress');
+    const splashCounter = document.getElementById('splashCounter');
+    const splashName = document.getElementById('splashName');
+    const heroName = document.querySelector('.hero-name');
+
+    // Sync splash name with hero name dynamically
+    if (splashName && heroName && heroName.textContent.trim()) {
+      const currentName = heroName.textContent.trim();
+      splashName.textContent = currentName;
+      const reflection = document.querySelector('.splash-name-reflection');
+      if (reflection) reflection.textContent = currentName;
+    }
+
+    const duration = 3000; // 3 seconds exactly
+    const startTime = performance.now();
+
+    function updateSplash(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const percent = Math.floor(progress * 100);
+
+      if (splashProgress) splashProgress.style.width = `${percent}%`;
+      if (splashCounter) splashCounter.textContent = `${percent}%`;
+
+      if (progress < 1) {
+        requestAnimationFrame(updateSplash);
+      } else {
+        // 3 seconds reached: slide up curtain and reveal hero section!
+        if (splashScreen) {
+          splashScreen.classList.add('splash-exit');
+          document.body.classList.add('loaded');
+
+          setTimeout(() => {
+            splashScreen.style.display = 'none';
+          }, 900);
+        }
+      }
+    }
+
+    requestAnimationFrame(updateSplash);
+
+    // ==========================================
+    // TRENDING 3D MAGNETIC TILT & SPOTLIGHT JS
+    // ==========================================
+    const container = document.getElementById('btnContainer');
+    const btn = document.getElementById('trendingBtn');
+
+    if (container && btn) {
+      // 3D Magnetic & Spotlight Tracking
+      container.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        // Update flashlight spotlight position
+        btn.style.setProperty('--mouse-x', `${x}px`);
+        btn.style.setProperty('--mouse-y', `${y}px`);
+
+        // Calculate 3D tilt angles based on cursor offset from center
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -12;
+        const rotateY = ((x - centerX) / centerX) * 12;
+        const moveX = ((x - centerX) / centerX) * 6;
+        const moveY = ((y - centerY) / centerY) * 6;
+
+        btn.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translate3d(${moveX}px, ${moveY}px, 0) scale(1.04)`;
+      });
+
+      container.addEventListener('mouseleave', () => {
+        // Smoothly spring back to normal
+        btn.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0) scale(1)';
+      });
+
+      // Explosive Click Shockwave
+      btn.addEventListener('click', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const shockwave = document.createElement('span');
+        shockwave.className = 'btn-shockwave';
+        shockwave.style.left = `${x}px`;
+        shockwave.style.top = `${y}px`;
+        btn.appendChild(shockwave);
+
+        setTimeout(() => {
+          shockwave.remove();
+        }, 700);
+      });
+    }
+  </script>
+
+</body>
+
+</html>
